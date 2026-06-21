@@ -1,0 +1,232 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE DANI OFICIAL | Descargas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bgMain: '#050E27',
+                        azulNeon: '#39D8FF',
+                        textoClaro: '#FFFFFF',
+                        textoSuave: '#A8B2D1',
+                        rojo: '#FF4444',
+                        verde: '#34D399'
+                    },
+                    fontFamily: { inter: ['Inter', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #050E27;
+            color: #FFFFFF;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+        #particles-js {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 1;
+            background: radial-gradient(circle at 20% 20%, rgba(57, 216, 255, 0.12) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 30%, rgba(57, 216, 255, 0.08) 0%, transparent 50%),
+                        #050E27;
+        }
+        .contenido {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            min-height: 100vh;
+            padding: 2rem 1rem;
+        }
+        .titulo-principal {
+            font-size: clamp(2.2rem, 5vw, 3rem);
+            font-weight: 800;
+            text-align: center;
+            color: #39D8FF;
+            margin-bottom: 0.8rem;
+        }
+        .divisor {
+            width: 180px; height: 2px;
+            margin: 0 auto 3rem;
+            background: linear-gradient(90deg, transparent, #39D8FF, transparent);
+            box-shadow: 0 0 12px rgba(57, 216, 255, 0.5);
+        }
+
+        /* Animaciones mantenimiento */
+        @keyframes flotar {
+            0% { transform: translate(-50%, -50%) translateY(0); }
+            50% { transform: translate(-50%, -50%) translateY(-10px); }
+            100% { transform: translate(-50%, -50%) translateY(0); }
+        }
+        @keyframes girar {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .mantenimiento {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            width: 90%;
+            max-width: 500px;
+            z-index: 3;
+            animation: flotar 4s ease-in-out infinite;
+        }
+        .mantenimiento .icono {
+            font-size: 3.5rem;
+            color: #FF4444;
+            margin-bottom: 1.5rem;
+            animation: girar 25s linear infinite;
+        }
+        .mantenimiento h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #FFFFFF;
+            margin-bottom: 1rem;
+        }
+        .mantenimiento p {
+            font-size: 1.15rem;
+            color: #A8B2D1;
+            line-height: 1.7;
+        }
+
+        .vacio {
+            text-align: center;
+            padding-top: 8rem;
+        }
+        .vacio i {
+            font-size: 3.5rem;
+            color: #A8B2D1;
+            margin-bottom: 1.5rem;
+        }
+        .vacio h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.8rem;
+        }
+        .vacio p {
+            color: #A8B2D1;
+            font-size: 1.1rem;
+        }
+
+        .grid {
+            display: grid;
+            gap: 1.5rem;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .tarjeta {
+            background: rgba(15, 25, 60, 0.75);
+            border: 1px solid rgba(57, 216, 255, 0.2);
+            border-radius: 16px;
+            overflow: hidden;
+            backdrop-filter: blur(8px);
+        }
+        .img { width: 100%; height: 180px; object-fit: cover; }
+        .info { padding: 1.2rem; }
+        .titulo { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.6rem; }
+        .btn {
+            width: 100%;
+            padding: 0.9rem;
+            border-radius: 10px;
+            border: none;
+            font-weight: 600;
+            text-align: center;
+            text-decoration: none;
+            display: block;
+            background: linear-gradient(135deg, #2563EB, #06B6D4);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+<div id="particles-js"></div>
+<div class="contenido">
+    <h1 class="titulo-principal">THE DANI OFICIAL</h1>
+    <div class="divisor"></div>
+    <main id="contenido-principal"></main>
+</div>
+
+<script>
+particlesJS('particles-js', {
+    particles: {
+        number: { value: 65, density: { enable: true, value_area: 800 } },
+        color: { value: '#39D8FF' },
+        shape: { type: 'circle' },
+        opacity: { value: 0.4, random: true },
+        size: { value: 2.5, random: true },
+        line_linked: { enable: true, distance: 130, color: '#39D8FF', opacity: 0.15, width: 1 },
+        move: { enable: true, speed: 1.2, direction: 'none', random: true }
+    },
+    interactivity: { detect_on: 'canvas', events: { onhover: { enable: true, mode: 'grab' } } },
+    retina_detect: true
+});
+
+// ⚙️ CONFIGURACIÓN DIRECTA (funciona en cualquier dispositivo)
+const configuracion = {
+    estadoPagina: "desactivado", // cambia a "activo" cuando quieras
+    enlaces: [
+        // Ejemplo:
+        // { titulo: "Holograma", imagen: "https://tu-imagen.com/1.jpg", url: "https://tu-enlace.com", descripcion: "Descripción breve", activo: true }
+    ]
+};
+
+function cargarContenido() {
+    const contenedor = document.getElementById("contenido-principal");
+
+    if (configuracion.estadoPagina !== "activo") {
+        contenedor.innerHTML = `
+            <div class="mantenimiento">
+                <i class="fa fa-wrench icono"></i>
+                <h2>Página en mantenimiento</h2>
+                <p>El servicio está temporalmente desactivado.<br>Vuelve más tarde.</p>
+            </div>`;
+        return;
+    }
+
+    if (configuracion.enlaces.length === 0) {
+        contenedor.innerHTML = `
+            <div class="vacio">
+                <i class="fa fa-folder-open"></i>
+                <h3>No hay archivos disponibles</h3>
+                <p>En este momento no hay contenido para descargar.</p>
+            </div>`;
+        return;
+    }
+
+    let html = `<div class="grid">`;
+    configuracion.enlaces.forEach(item => {
+        if (!item.activo) return;
+        html += `
+            <div class="tarjeta">
+                <img src="${item.imagen || 'https://via.placeholder.com/400x180?text=Sin+Imagen'}" alt="${item.titulo}" class="img">
+                <div class="info">
+                    <h3 class="titulo">${item.titulo}</h3>
+                    <p class="text-textoSuave mb-4">${item.descripcion || ''}</p>
+                    <a href="${item.url}" target="_blank" class="btn">
+                        <i class="fa fa-download mr-1"></i> Descargar
+                    </a>
+                </div>
+            </div>`;
+    });
+    html += `</div>`;
+    contenedor.innerHTML = html;
+}
+
+window.onload = cargarContenido;
+</script>
+</body>
+</html>
